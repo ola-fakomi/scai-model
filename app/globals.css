@@ -24,6 +24,9 @@
   --color-success:             var(--success);
   --color-warning:             var(--warning);
 
+  /* Sans-serif body font — overrides Tailwind preflight */
+  --font-sans: var(--font-funnel-sans), 'Helvetica Neue', system-ui, sans-serif;
+
   /* Monospaced font for tags like 1D, 7C */
   --font-mono: var(--font-jetbrains), ui-monospace, 'Cascadia Code', monospace;
 
@@ -70,16 +73,18 @@ html { scroll-behavior: smooth; }
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: 'Geist', 'Helvetica Neue', system-ui, sans-serif;
+  font-family: var(--font-funnel-sans), 'Helvetica Neue', system-ui, sans-serif;
   font-size: 15px;
+  font-weight: 300;
   line-height: 1.6;
+  letter-spacing: -0.005em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 /* ─── Display typography ─────────────────────────────────────────── */
 .font-display {
-  font-family: 'Glegoo', sans-serif;
+  font-family: var(--font-glegoo), serif;
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.1;
@@ -88,7 +93,7 @@ body {
 /* ─── Glegoo bold for all headings ─────────────────────────────── */
 @layer base {
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Glegoo', sans-serif;
+    font-family: var(--font-glegoo), serif;
   }
 }
 
@@ -193,7 +198,7 @@ input[type="range"] { accent-color: var(--accent); }
 }
 .phone-dark h1, .phone-dark h2, .phone-dark h3,
 .phone-dark h4, .phone-dark h5, .phone-dark h6 {
-  font-family: 'Geist', 'Inter', sans-serif !important;
+  font-family: var(--font-funnel-sans), 'Inter', sans-serif !important;
 }
 .phone-dark .bg-white { background-color: #2C2C2C !important; }
 .phone-dark .bg-emerald-50 { background-color: rgba(99,205,98,0.1) !important; }
